@@ -23,6 +23,23 @@ The core loop, run once per real ticket at work:
 ~20–30 cases produce the RAG corpus, the agent test set, and the evaluation benchmark
 simultaneously — which is why the template has a Labels section.
 
+## Running it
+
+```bash
+uv venv .venv && uv pip install -p .venv -e ".[dev]"
+.venv/bin/python -m pytest -q
+PYTHONPATH=src .venv/bin/python analyze.py backup.log --db yashandb --version 23.x
+```
+
+`analyze.py` is a stub: the deterministic log parser behind it is the Week-2
+exercise and gets written by hand. What already holds is the contract — its output
+validates against `core.types.Diagnosis`, so the parser has a fixed target to hit.
+
+`tests/test_layering.py` turns the dependency rule in `docs/architecture.md` §3 into
+a failing test. The one that matters: **`src/tools/` may never import `src/llm/`** —
+a tool that asks a model something is steerable by whatever text reached its input,
+and its input is untrusted log content.
+
 ## Documents
 
 | Doc | What it settles |
@@ -46,7 +63,7 @@ simultaneously — which is why the template has a Labels section.
 
 ```text
 Phase 0  harvest cases + tool spec        ← now
-Phase 1  skeleton · analyze.py · ModelClient
+Phase 1  skeleton ✓ · core contracts ✓ · analyze.py parser · ModelClient
 Phase 2  RAG            gate: Recall@5 ≥ 80%
 Phase 3  tools + single agent
 Phase 4  workflow (LangGraph, durable state, resume)
