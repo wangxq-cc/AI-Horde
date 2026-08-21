@@ -35,6 +35,14 @@ PYTHONPATH=src .venv/bin/python analyze.py backup.log --db yashandb --version 23
 exercise and gets written by hand. What already holds is the contract — its output
 validates against `core.types.Diagnosis`, so the parser has a fixed target to hit.
 
+Redaction is not a step a caller remembers — `llm.build_client()` is the only
+supported constructor and it always returns a wrapper that sanitizes every message
+and system prompt before the request leaves. If sanitizing raises, the request is
+never made. `tests/test_llm_guard.py` seeds a log with a password, an internal
+hostname, an IP, a customer name and a path, and asserts none of them reach the
+provider — while the *same* host still reads as the same host, because a diagnosis
+you can't correlate is worthless.
+
 `tests/test_layering.py` turns the dependency rule in `docs/architecture.md` §3 into
 a failing test. The one that matters: **`src/tools/` may never import `src/llm/`** —
 a tool that asks a model something is steerable by whatever text reached its input,
@@ -63,7 +71,7 @@ and its input is untrusted log content.
 
 ```text
 Phase 0  harvest cases + tool spec        ← now
-Phase 1  skeleton ✓ · core contracts ✓ · analyze.py parser · ModelClient
+Phase 1  skeleton ✓ · core contracts ✓ · ModelClient ✓ · analyze.py parser
 Phase 2  RAG            gate: Recall@5 ≥ 80%
 Phase 3  tools + single agent
 Phase 4  workflow (LangGraph, durable state, resume)
