@@ -55,6 +55,7 @@ and its input is untrusted log content.
 | [`CLAUDE.md`](CLAUDE.md) | persistent repo context, domain, golden data-safety rule, design principles |
 | [`docs/architecture.md`](docs/architecture.md) | layers, data contracts, agent state machine, the code/LLM split, build order and phase gates |
 | [`docs/security-design.md`](docs/security-design.md) | trust boundaries, threat model, policy engine, prompt injection, HITL approval, audit |
+| [`docs/study-plan.md`](docs/study-plan.md) | Month 1–2 排期：每周判据、时间预算、Gate、以及现在**不做**什么 |
 | [`docs/case-template.md`](docs/case-template.md) | the case format — one file = knowledge base entry + test case + eval item |
 | `docs/rag-design.md` | *(Phase 2)* chunking, hybrid retrieval, reranking |
 | `docs/agent-design.md` | *(Phase 3)* loop, prompts, tool selection |
